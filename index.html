@@ -72,192 +72,106 @@
 </style>
     </head>
 <body>
+
    
     <div class="title_text">To Do list maker</div>
-    <div class="add_text"><input type="text" class="text" placeholder="Add the work">
-        <span class="symb" onclick="added()" >&#10003;</span></div>
+    <div class="add_text"><input type="text" id="add_task" class="text" placeholder="Add the work">
+        <span class="symb" id="button" type="submit" >&#10003;</span></div>
 
-    <div class="list_main" >
-
-        <div class="sublist" id="sub_1">
-        <i class="fa fa-check" id="one1"></i>
-        <i class="material-icons" id="one2" >delete</i>
-        <p class="added_task1"></p> 
-        </div>
-
-        <div class="sublist" id="sub_2"> 
-        <i class="fa fa-check"id="two1"></i>
-        <i class="material-icons" id="two2" >delete</i>
-        <p class="added_task2"></p>
-         </div>
-
-         <div class="sublist" id="sub_3">
-        <i class="fa fa-check" id="three1"></i>
-        <i class="material-icons" id="three2">delete</i>
-        <p class="added_task3"></p>
-         </div>
-
-         <div class="sublist" id="sub_4">
-        <i class="fa fa-check" id="four1"></i>
-        <i class="material-icons" id="four2" >delete</i>
-        <p class="added_task4"></p>
-         </div>
-
-         <div class="sublist" id="sub_5">
-        <i class="fa fa-check" id="five1"></i>
-        <i class="material-icons" id="five2">delete</i>
-        <p class="added_task5"></p>
-        </div>
-
-        <div class="sublist" id="sub_6">
-        <i class="fa fa-check" id="six1"></i>
-        <i class="material-icons" id="six2" >delete</i>
-        <p class="added_task6"></p>
-        </div>
-
-        <div class="sublist" id="sub_7">
-        <i class="fa fa-check" id="seven1"></i>
-        <i class="material-icons" id="seven2" >delete</i>
-        <p class="added_task7"></p>
-         </div>
-
-         <div class="sublist" id="sub_8">
-        <i class="fa fa-check" id="eight1"></i>
-        <i class="material-icons" id="eight2" >delete</i>
-        <p class="added_task8"></p>
-         </div>
-
-         <div class="sublist" id="sub_9">
-        <i class="fa fa-check" id="nine1"></i>
-        <i class="material-icons" id="nine2">delete</i>
-        <p class="added_task9"></p>
-         </div>
-
-         <div class="sublist" id="sub_10">
-        <i class="fa fa-check" id="ten1"></i>
-        <i class="material-icons" id="ten2" >delete</i>
-        <p class="added_task10"></p>
-        </div>
+    <div class="Task_field" >
 
     </div>
-
-
     <script>
-        let text= document.querySelector(".text");
-        let added_text=document.querySelectorAll("p");
-     
-        let count=1;
 
-        text.addEventListener("keyup", (e) => {
-            if (e.key === "Enter") {
-            added(); //function call
-              }
-           });
+        let add_task= document.querySelector("#add_task");
+        let button= document.querySelector("#button");
+        let Task_field= document.querySelector(".Task_field");
 
-        const added=()=>{
-            if(text.value!=""){
+        let arr=JSON.parse(localStorage.getItem("data"))||[];
+        // let arr=[];
+
+        button.addEventListener("click",function(){
+
+            let task_input= add_task.value;
+
+            let div=document.createElement("div");
             
-            if(count==1){
-            document.querySelector(".added_task1").innerText=text.value;
-            text.value= "";
-            document.querySelector("#one1").style.display="block";
-            document.querySelector("#one2").style.display="block";
-            // dlt();
-            }
-            else if(count==2){
-            document.querySelector(".added_task2").innerText=text.value;
-            text.value="";
-            document.querySelector("#two1").style.display="block";
-            document.querySelector("#two2").style.display="block";
-            }
-            else if(count==3){
-            document.querySelector(".added_task3").innerText=text.value;
-            text.value="";
-            document.querySelector("#three1").style.display="block";
-            document.querySelector("#three2").style.display="block";
-            }
-            else if(count==4){
-            document.querySelector(".added_task4").innerText=text.value;
-            text.value="";
-            document.querySelector("#four1").style.display="block";
-            document.querySelector("#four2").style.display="block";
-            }
-            else if(count==5){
-            document.querySelector(".added_task5").innerText=text.value;
-            text.value="";
-            document.querySelector("#five1").style.display="block";
-            document.querySelector("#five2").style.display="block";
-            }
-            else if(count==6){
-            document.querySelector(".added_task6").innerText=text.value;
-            text.value="";
-            document.querySelector("#six1").style.display="block";
-            document.querySelector("#six2").style.display="block";
-            }
-            else if(count==7){
-            document.querySelector(".added_task7").innerText=text.value;
-            text.value="";
-            document.querySelector("#seven1").style.display="block";
-            document.querySelector("#seven2").style.display="block";
-            }
-            else if(count==8){
-            document.querySelector(".added_task8").innerText=text.value;
-            text.value="";
-            document.querySelector("#eight1").style.display="block";
-            document.querySelector("#eight2").style.display="block";
-            }
-            else if(count==9){
-            document.querySelector(".added_task9").innerText=text.value;
-            text.value="";
-            document.querySelector("#nine1").style.display="block";
-            document.querySelector("#nine2").style.display="block";
-            }
-            else if(count==10){
-            document.querySelector(".added_task10").innerText=text.value;
-            text.value= "";
-            document.querySelector("#ten1").style.display="block";
-            document.querySelector("#ten2").style.display="block";
-            }
-            else if(count>=11){
-                alert("limit exceed!For adding more, unlock the paid version");
-            }
-        
-            count++;
+            div.style.display="flex";
+            div.style.alignItems="center";
+            div.style.justifyContent = "space-between";
+            div.style.margin="5%"
+            
+            let par=document.createElement("p");
+            let dlt=document.createElement("i");
+            
+            dlt.className="material-icons";
+            dlt.textContent="delete";
+            dlt.style.cursor="pointer";
+
+            dlt.addEventListener("click",function(){
+                div.remove();
+                // localStorage.removeItem(item);
+                arr.splice(i,1);
+                localStorage.setItem("data", JSON.stringify(arr));
+            })
+           
+            par.textContent= task_input;
+            div.appendChild(par);
+            div.appendChild(dlt);
+            Task_field.appendChild(div);
+            arr.push(task_input);
+            // alert(arr);
+
+            let conv_data= JSON.stringify(arr);
+            localStorage.setItem("data", conv_data);
+
+            let get_data= JSON.parse(localStorage.getItem("data"));
+            // alert(get_data);
+
+            add_task.value="";
+
+           
 
         }
-        
-        else {
-            alert("please enter the work!:)");
-        }
+    );
 
-      }
+     window.addEventListener("load", function(){
+               
+            for(let i=0 ;i<arr.length;i++){
 
-      const deleteIcons = document.querySelectorAll('.material-icons');
+            let local_div= document.createElement("div");
 
-// Loop through each delete icon and add a click event listener
-    deleteIcons.forEach(icon => {
-     icon.addEventListener('click', (event) => {
-        // Find the parent .sublist of the clicked delete icon
-        const sublist = event.target.closest('.sublist');
-        
-        // Remove the .sublist element (task item) from the DOM
-        sublist.remove();
-    });
-   });
+             local_div.style.display="flex";
+            local_div.style.alignItems="center";
+            local_div.style.justifyContent = "space-between";
+            local_div.style.margin="5%"
 
-       const edit=document.querySelectorAll(".fa-check");
+            let local_par=document.createElement("p");
+            let local_dlt=document.createElement("i");
 
-        edit.forEach(check=>{
-        check.addEventListener("click",(event)=>{
-        const parentDiv = event.target.closest('.sublist');
-        
-        const list = parentDiv.querySelector('p');
+                local_dlt.className = "material-icons";
+                local_dlt.textContent = "delete";
+                local_dlt.style.cursor = "pointer";
 
-        list.style.textDecoration = "line-through";  
+            local_par.textContent= arr[i];
 
-       })
-    });
+               local_dlt.addEventListener("click",function(){
+                local_div.remove();
+                arr.splice(i,1);
+                localStorage.setItem("data", JSON.stringify(arr));
+            })
 
+             local_div.appendChild(local_par);
+            local_div.appendChild(local_dlt);
+            Task_field.appendChild(local_div);
+
+                    // document.write(arr[i]);
+
+                }
+            });
+
+            //local storage ma dlt garne
+            // 2 choti aautai code
 
     </script>
 </body>
