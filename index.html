@@ -40,7 +40,7 @@
     }
 
     .list_main{
-        background-color: black;
+        /* background-color:black ; */
         height: auto;
         margin: 1%;
         padding: 5%;
@@ -71,7 +71,7 @@
 
 </style>
     </head>
-<body>
+    
 
    
     <div class="title_text">To Do list maker</div>
@@ -89,6 +89,7 @@
 
         let arr=JSON.parse(localStorage.getItem("data"))||[];
         // let arr=[];
+        let i=0;
 
         button.addEventListener("click",function(){
 
@@ -108,12 +109,14 @@
             dlt.textContent="delete";
             dlt.style.cursor="pointer";
 
+            arr.forEach(function(task, i) {
             dlt.addEventListener("click",function(){
                 div.remove();
                 // localStorage.removeItem(item);
                 arr.splice(i,1);
                 localStorage.setItem("data", JSON.stringify(arr));
-            })
+            });
+            });
            
             par.textContent= task_input;
             div.appendChild(par);
@@ -137,7 +140,8 @@
 
      window.addEventListener("load", function(){
                
-            for(let i=0 ;i<arr.length;i++){
+              arr.forEach(function(task, i) {
+
 
             let local_div= document.createElement("div");
 
@@ -157,7 +161,7 @@
 
                local_dlt.addEventListener("click",function(){
                 local_div.remove();
-                arr.splice(i,1);
+                arr.splice(arr.indexOf(task), 1)
                 localStorage.setItem("data", JSON.stringify(arr));
             })
 
@@ -167,12 +171,77 @@
 
                     // document.write(arr[i]);
 
-                }
+                });
             });
 
             //local storage ma dlt garne
             // 2 choti aautai code
 
+
+
+
+
+//         let par= document.createElement("p");
+//         let todo= document.querySelector(".add_text");
+
+//         par.textContent= todo.textContent
+
+
+//         let text= document.querySelector(".text");
+//         // let added_text=document.querySelectorAll("p");
+     
+//         let count=1;
+
+//         text.addEventListener("keyup", (e) => {
+//             if (e.key === "Enter") {
+//             added(); //function call
+//               }
+//            });
+
+//         const added=()=>{
+//             if(text.value!="" && " "){
+
+//             if(count==1){
+//             document.querySelector(".added_task1").innerText=text.value;
+//             text.value= "";
+//             document.querySelector("#one1").style.display="block";
+//             document.querySelector("#one2").style.display="block";
+            
+//             }
+            
+//         else {
+//             alert("please enter the work!:)");
+//         }
+
+//       }
+
+//       const deleteIcons = document.querySelectorAll('.material-icons');
+
+// // Loop through each delete icon and add a click event listener
+//     deleteIcons.forEach(icon => {
+//      icon.addEventListener('click', (event) => {
+//         // Find the parent .sublist of the clicked delete icon
+//         const sublist = event.target.closest('.sublist');
+        
+//         // Remove the .sublist element (task item) from the DOM
+//         sublist.remove();
+//     });
+//    });
+
+//        const edit=document.querySelectorAll(".fa-check");
+
+//         edit.forEach(check=>{
+//         check.addEventListener("click",(event)=>{
+//         const parentDiv = event.target.closest('.sublist');
+        
+//         const list = parentDiv.querySelector('p');
+
+//         list.style.textDecoration = "line-through";  
+
+//        })
+//     });
+
+// }
     </script>
 </body>
 </html>
